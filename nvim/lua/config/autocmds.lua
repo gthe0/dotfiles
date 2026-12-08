@@ -7,7 +7,7 @@ vim.api.nvim_create_autocmd("FileType", {
     "help",
     "lspinfo",
     "qf",
-    "git",
+    "git"
   },
   callback = function(event)
     vim.bo[event.buf].buflisted = false

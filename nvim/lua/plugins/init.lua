@@ -7,4 +7,4 @@ require("plugins.autopairs")
 require("plugins.snippets")
 require("plugins.surround")
 require("plugins.filesystem")
-
+require("plugins.compile")

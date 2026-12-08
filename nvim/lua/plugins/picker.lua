@@ -18,5 +18,6 @@ keymap.set('n', '<leader>fd', ":Pick diagnostic<CR>", { desc = "Show Diagnostics
 keymap.set('n', '<leader>fo', function() builtin.files({ default_split = 'vertical' }) end, { desc = "Open File in Vertical Split" })
 keymap.set('n', '<leader>bo', function() builtin.buffers({ default_split = 'vertical' }) end, { desc = "Open Buffer in Vertical Split" })
 
+keymap.set('n', '<leader>s', function() builtin.grep_live() end, { desc = "Live Grep" })
 keymap.set('n', '<leader>/', function() builtin.grep_live() end, { desc = "Live Grep" })
 
