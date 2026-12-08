@@ -1,46 +1,48 @@
-;;; init.el --- Emacs 31.1 configuration entry point -*- lexical-binding: t; -*-
+;;; init.el --- Emacs 31.1 entry point -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 
-;; Exact semantic version check: 31.1 itself is accepted.
 (unless (version<= "31.1" emacs-version)
   (error "This configuration requires Emacs 31.1 or newer"))
 
-(defconst cfg-root user-emacs-directory)
-(defconst cfg-dir (expand-file-name "config/" cfg-root))
-(defconst cfg-local-dir (expand-file-name "local/" cfg-root))
-(defconst cfg-user-lisp-dir
-  (if (boundp 'user-lisp-directory)
-      user-lisp-directory
-    (expand-file-name "user-lisp/" cfg-root)))
+(defconst cfg-config-dir (expand-file-name "config/" user-emacs-directory))
+(defconst cfg-local-dir  (expand-file-name "local/" user-emacs-directory))
+(make-directory cfg-local-dir t)
 
-(add-to-list 'load-path cfg-dir)
-(add-to-list 'load-path cfg-user-lisp-dir)
+(add-to-list 'load-path cfg-config-dir)
+(when (boundp 'user-lisp-directory)
+  (add-to-list 'load-path user-lisp-directory))
 
-;; Restore anything temporarily removed by early-init.el.
+;; Restore file-name-handler-alist after early startup.
 (when (boundp 'cfg--saved-file-name-handler-alist)
   (setq file-name-handler-alist cfg--saved-file-name-handler-alist)
   (makunbound 'cfg--saved-file-name-handler-alist))
 
-;; Load local customization separately so it can be kept machine-specific.
-(load (expand-file-name "custom.el" cfg-local-dir) t t)
+(require 'package)
+(setq package-archives
+      '(("gnu"    . "https://elpa.gnu.org/packages/")
+        ("nongnu" . "https://elpa.nongnu.org/nongnu/")
+        ("melpa"  . "https://melpa.org/packages/")))
+(package-initialize)
 
-;; Configuration modules all use the "_cfg" postfix so they cannot collide with
-;; Emacs libraries such as completion.el, files.el, windows.el, etc.
-(require 'core_cfg)
-(require 'packages_cfg)
-(require 'editing_cfg)
-(require 'completion_cfg)
-(require 'windows_cfg)
-(require 'diagnostics_cfg)
-(require 'languages_cfg)
-(require 'terminal_cfg)
-(require 'files_cfg)
-(require 'treesit_cfg)
+(require 'use-package)
+(setq use-package-always-ensure t)
 
-;; Return GC to a normal interactive value after startup.
-(setq gc-cons-threshold (* 32 1024 1024)
-      gc-cons-percentage 0.1)
+(when (and custom-file (file-exists-p custom-file))
+  (load custom-file nil 'nomessage))
+
+(dolist (mod '(terra-core
+               terra-compile
+               terra-completion
+               terra-dired
+               terra-editing
+               terra-languages
+               terra-shell
+               terra-themes
+               terra-embark
+               terra-mc
+               terra-windows))
+  (require mod))
 
 (add-hook 'emacs-startup-hook
           (lambda ()
@@ -51,3 +53,4 @@
                      gcs-done)))
 
 ;;; init.el ends here
+

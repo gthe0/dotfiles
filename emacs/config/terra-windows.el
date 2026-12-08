@@ -1,6 +1,8 @@
-;;; windows_cfg.el --- Predictable auxiliary windows -*- lexical-binding: t; -*-
+;;; terra-windows.el --- Predictable auxiliary windows -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
+
+(winner-mode t)
 
 ;; Auxiliary buffers should not randomly steal the source window.
 (setq display-buffer-alist
@@ -35,32 +37,26 @@
          (window-height . 0.20))))
 
 (defun cfg/quit-auxiliary-window ()
-  "Quit the current buffer/window like a transient panel."
+  "Quit the current auxiliary window."
   (interactive)
   (quit-window t))
 
-(global-set-key (kbd "C-c w q") #'cfg/quit-auxiliary-window)
-
-;; Winner mode
-(winner-mode t)
-
-(defun toggle-delete-other-windows ()
-  "Delete other windows in frame if any, or restore previous window config."
+(defun cfg/toggle-delete-other-windows ()
+  "Delete other windows, or restore previous window layout with 'winner-undo."
   (interactive)
   (if (and winner-mode (equal (selected-window) (next-window)))
       (winner-undo)
     (delete-other-windows)))
 
-(global-set-key (kbd "C-x 1") #'toggle-delete-other-windows)
-
-;; When I use compilation mode, I would like it to switch windows automatically
-(defun cfg/switch-to-other-window (buffer status)
-  "Select the window displaying BUFFER, after compilation changes its STATUS."
-  (let ((win (get-buffer-window buffer)))
-    (when win
-      (select-window win))))
+(defun cfg/switch-to-other-window (buffer _status)
+  "Select the window displaying BUFFER after compilation finishes."
+  (when-let* ((win (get-buffer-window buffer)))
+    (select-window win)))
 
 (add-hook 'compilation-finish-functions #'cfg/switch-to-other-window)
 
-(provide 'windows_cfg)
-;;; windows_cfg.el ends here
+(global-set-key (kbd "C-c w q") #'cfg/quit-auxiliary-window)
+(global-set-key (kbd "C-x 1")   #'cfg/toggle-delete-other-windows)
+
+(provide 'terra-windows)
+;;; terra-windows.el ends here

@@ -1,4 +1,4 @@
-;;; files_cfg.el --- Dired/Dirvish/Wdired -*- lexical-binding: t; -*-
+;;; terra-dired.el --- Dired/Dirvish/Wdired -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 
@@ -20,14 +20,14 @@
 (setq wdired-allow-to-change-permissions t
       wdired-use-interactive-rename nil)
 
-(defun cfg/dired-writable ()
+(defun terra/dired-writable ()
   "Enter Wdired in the current Dired/Dirvish buffer."
   (interactive)
   (if (derived-mode-p 'dired-mode)
       (wdired-change-to-wdired-mode)
     (user-error "Not a Dired buffer")))
 
-(defun cfg/dired-create-file ()
+(defun terra/dired-create-file ()
   "Create a file explicitly in the current directory."
   (interactive)
   (unless (derived-mode-p 'dired-mode)
@@ -42,7 +42,7 @@
         (revert-buffer)
         (find-file file)))))
 
-(defun cfg/dired-create-directory ()
+(defun terra/dired-create-directory ()
   "Create a directory explicitly in the current Dired buffer."
   (interactive)
   (unless (derived-mode-p 'dired-mode)
@@ -53,12 +53,13 @@
     (make-directory (expand-file-name name default-directory))
     (revert-buffer)))
 
-(define-key dired-mode-map (kbd "C-c C-w") #'cfg/dired-writable)
-(define-key dired-mode-map (kbd "+") #'cfg/dired-create-file)
-(define-key dired-mode-map (kbd "C-c +") #'cfg/dired-create-file)
-(define-key dired-mode-map (kbd "C-c C-d") #'cfg/dired-create-directory)
+(define-key dired-mode-map (kbd "C-c C-w") #'terra/dired-writable)
+(define-key dired-mode-map (kbd "+") #'terra/dired-create-file)
+(define-key dired-mode-map (kbd "C-c +") #'terra/dired-create-file)
+(define-key dired-mode-map (kbd "C-c C-d") #'terra/dired-create-directory)
 
 (global-set-key (kbd "C-x C-r") #'recentf)
 
-(provide 'files_cfg)
-;;; files_cfg.el ends here
+(provide 'terra-dired)
+;;; terra-dired.el ends here
+
