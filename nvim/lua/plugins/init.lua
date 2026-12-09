@@ -1,5 +1,4 @@
 require("plugins.utils")
-require("plugins.colorscheme")
 require("plugins.mason")
 require("plugins.picker")
 require("plugins.treesitter")
