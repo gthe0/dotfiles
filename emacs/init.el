@@ -1,22 +1,13 @@
-;;; init.el --- Emacs 31.1 entry point -*- lexical-binding: t; -*-
+;;; init.el --- Emacs 31.1 coding configuration -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Code:
 
 (unless (version<= "31.1" emacs-version)
   (error "This configuration requires Emacs 31.1 or newer"))
 
-(defconst cfg-config-dir (expand-file-name "config/" user-emacs-directory))
-(defconst cfg-local-dir  (expand-file-name "local/" user-emacs-directory))
-(make-directory cfg-local-dir t)
-
-(add-to-list 'load-path cfg-config-dir)
-(when (boundp 'user-lisp-directory)
-  (add-to-list 'load-path user-lisp-directory))
-
-;; Restore file-name-handler-alist after early startup.
-(when (boundp 'cfg--saved-file-name-handler-alist)
-  (setq file-name-handler-alist cfg--saved-file-name-handler-alist)
-  (makunbound 'cfg--saved-file-name-handler-alist))
+;; Prefer overrides in user-lisp/ before base modules in lisp/.
+(dolist (dir '("user-lisp" "lisp"))
+  (add-to-list 'load-path (expand-file-name dir user-emacs-directory)))
 
 (require 'package)
 (setq package-archives
@@ -28,21 +19,21 @@
 (require 'use-package)
 (setq use-package-always-ensure t)
 
-(when (and custom-file (file-exists-p custom-file))
-  (load custom-file nil 'nomessage))
-
+;; Core & UI modules
 (dolist (mod '(terra-core
-               terra-compile
+               terra-windows
                terra-completion
+               terra-embark
                terra-dired
                terra-editing
+               terra-meow
                terra-languages
-               terra-shell
-               terra-themes
-               terra-embark
-               terra-mc
-               terra-windows))
+               terra-compile))
   (require mod))
+
+;; Optional personal overrides placed in user-lisp/local-overrides.el
+(load (expand-file-name "user-lisp/local-overrides.el" user-emacs-directory)
+      'noerror 'nomessage)
 
 (add-hook 'emacs-startup-hook
           (lambda ()
@@ -52,5 +43,5 @@
                      (float-time (time-subtract after-init-time before-init-time))
                      gcs-done)))
 
+(provide 'init)
 ;;; init.el ends here
-

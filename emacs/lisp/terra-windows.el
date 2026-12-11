@@ -36,27 +36,27 @@
          (slot . 4)
          (window-height . 0.20))))
 
-(defun cfg/quit-auxiliary-window ()
+(defun terra/quit-auxiliary-window ()
   "Quit the current auxiliary window."
   (interactive)
   (quit-window t))
 
-(defun cfg/toggle-delete-other-windows ()
+(defun terra/toggle-delete-other-windows ()
   "Delete other windows, or restore previous window layout with 'winner-undo."
   (interactive)
   (if (and winner-mode (equal (selected-window) (next-window)))
       (winner-undo)
     (delete-other-windows)))
 
-(defun cfg/switch-to-other-window (buffer _status)
+(defun terra/switch-to-other-window (buffer _status)
   "Select the window displaying BUFFER after compilation finishes."
   (when-let* ((win (get-buffer-window buffer)))
     (select-window win)))
 
-(add-hook 'compilation-finish-functions #'cfg/switch-to-other-window)
+(add-hook 'compilation-finish-functions #'terra/switch-to-other-window)
 
-(global-set-key (kbd "C-c w q") #'cfg/quit-auxiliary-window)
-(global-set-key (kbd "C-x 1")   #'cfg/toggle-delete-other-windows)
+(global-set-key (kbd "C-c w q") #'terra/quit-auxiliary-window)
+(global-set-key (kbd "C-x 1")   #'terra/toggle-delete-other-windows)
 
 (provide 'terra-windows)
 ;;; terra-windows.el ends here

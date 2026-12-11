@@ -79,9 +79,5 @@
 
 (add-hook 'after-init-hook #'terra/apply-preferred-font)
 
-(use-package doom-themes
-  :config
-  (load-theme 'doom-dark+ t))
-
 (provide 'terra-core)
 ;;; terra-core.el ends here
