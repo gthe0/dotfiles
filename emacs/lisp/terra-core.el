@@ -53,6 +53,7 @@
       scroll-margin 3
       scroll-preserve-screen-position t
       bidi-inhibit-bpa t
+      inhibit-startup-screen t
       redisplay-skip-fontification-on-input t
       highlight-nonselected-windows nil
       recentf-max-saved-items 300
